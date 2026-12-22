@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
+import { ProductActions } from "@/components/ProductActions";
 import { getProduct } from "../actions";
 import { cn } from "@/utils/utils";
 
@@ -121,28 +122,7 @@ export default async function ProductPage({
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              disabled={product.stock === 0}
-              className={cn(
-                "flex-1 rounded-xl bg-blue-800 px-6 py-3.5 font-semibold",
-                "transition hover:bg-blue-900",
-              )}
-            >
-              Add to Cart
-            </button>
-
-            <button
-              type="button"
-              className={cn(
-                "rounded-xl bg-green-700 px-6 py-3.5 font-semibold",
-                "transition hover:bg-green-900",
-              )}
-            >
-              Save to Wishlist
-            </button>
-          </div>
+          <ProductActions productId={product.id} stock={product.stock} />
 
           {/* Technical Metadata */}
           <dl className="bg-muted/50 mt-8 grid grid-cols-2 gap-4 rounded-xl p-4 text-sm text-gray-300">

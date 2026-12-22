@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/utils/utils";
 import { SignOutBtn } from "./SignOutBtn";
+import { ShopLinks } from "./ShopLinks";
 import { User } from "@supabase/supabase-js";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -104,6 +105,11 @@ export const MobileMenu = ({ appName, user }: MobileMenuProps) => {
                       {key}
                     </Link>
                   ))}
+
+                  <ShopLinks
+                    className="flex flex-col items-stretch gap-2"
+                    linkClassName="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                  />
 
                   {/* FOR AUTH USERS */}
                   {user && (

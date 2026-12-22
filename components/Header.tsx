@@ -5,6 +5,7 @@ import { HiOutlineHome } from "react-icons/hi2";
 import { getCurrentUser } from "@/utils/supabase/server";
 import { MobileMenu } from "@/components/MobileMenu";
 import { DropdownMenuAvatar } from "./DropdownMenuAvatar";
+import { ShopLinks } from "./ShopLinks";
 
 interface HeaderProps {
   appName?: string;
@@ -52,6 +53,8 @@ export const Header = async ({ appName }: HeaderProps) => {
           <Link href="/products?page=1" className="font-semibold text-white">
             Products
           </Link>
+
+          <ShopLinks />
 
           {user && (
             <Link href="/dashboard" className="font-semibold text-white">
