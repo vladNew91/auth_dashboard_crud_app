@@ -2,7 +2,7 @@ export type Post = {
   id: number;
   title: string;
   body: string;
-  created_at: number;
+  created_at: string;
   updated_at?: string | null;
   user_id: string;
   profiles?: {
@@ -26,20 +26,18 @@ export type Product = {
   description: string;
   category: string;
   price: number;
-  discountPercentage: 7.17;
+  discountPercentage: number;
   rating: number;
   stock: number;
   brand: string;
   weight: number;
-  reviews: [
-    {
-      rating: number;
-      comment: string;
-      date: string;
-      reviewerName: string;
-      reviewerEmail: string;
-    },
-  ];
+  reviews: {
+    rating: number;
+    comment: string;
+    date: string;
+    reviewerName: string;
+    reviewerEmail: string;
+  }[];
   meta: {
     createdAt: string;
   };

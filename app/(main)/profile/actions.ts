@@ -1,13 +1,12 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/utils/supabase/server";
 
 export async function updateUsername(formData: FormData) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
-  const { error } = await (
-    await supabase
-  ).auth.updateUser({
+  const { error } = await supabase.auth.updateUser({
     data: {
       full_name: formData.get("name") as string,
     },
@@ -18,5 +17,5 @@ export async function updateUsername(formData: FormData) {
     return;
   }
 
-  return;
+  revalidatePath("/", "layout");
 }

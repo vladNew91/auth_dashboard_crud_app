@@ -32,21 +32,23 @@ export function BreadcrumbComponent() {
           />
         )}
 
-        {segments.map((segment, i) => (
-          <React.Fragment key={i}>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              {/* disable last element in breadcrumbs as link */}
-              {length !== ++i ? (
-                <BreadcrumbLink
-                  render={<Link href={`/${segment}`}>{segment}</Link>}
-                />
-              ) : (
-                segment
-              )}
-            </BreadcrumbItem>
-          </React.Fragment>
-        ))}
+        {segments.map((segment, i) => {
+          const isLast = i === segments.length - 1;
+          const href = `/${segments.slice(0, i + 1).join("/")}`;
+
+          return (
+            <React.Fragment key={href}>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                {isLast ? (
+                  segment
+                ) : (
+                  <BreadcrumbLink render={<Link href={href}>{segment}</Link>} />
+                )}
+              </BreadcrumbItem>
+            </React.Fragment>
+          );
+        })}
       </BreadcrumbList>
     </Breadcrumb>
   );

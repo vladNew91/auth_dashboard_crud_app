@@ -12,11 +12,15 @@ export function showToast({ title, description, children, type }: ToastProps) {
     title: title,
     description: description,
     type: type,
-    actionProps: {
-      children: children,
-      onClick() {
-        toast.close(id);
-      },
-    },
+    ...(children
+      ? {
+          actionProps: {
+            children,
+            onClick() {
+              toast.close(id);
+            },
+          },
+        }
+      : {}),
   });
 }

@@ -22,11 +22,12 @@ export default function ProductGallery({
       ...(typeof thumbnail === "string" && thumbnail ? [thumbnail] : []),
       ...(images || []),
     ]),
-  ) || ["/file.svg"];
+  );
+  const fallbackImage = "/file.svg";
 
   const [selectedImage, setSelectedImage] = useState<string>(
-    // select second image with better quality or first
-    allImages[1 || 0],
+    // prefer the second (usually higher-quality) image, fall back to first or placeholder
+    allImages[1] ?? allImages[0] ?? fallbackImage,
   );
 
   return (
@@ -36,7 +37,7 @@ export default function ProductGallery({
         <Image
           src={selectedImage}
           alt={title}
-          sizes="h-full w-full"
+          sizes="(max-width: 1024px) 100vw, 50vw"
           fill
           loading="eager"
           className="bg-muted/50 object-contain p-6 transition-transform duration-300 hover:scale-110"

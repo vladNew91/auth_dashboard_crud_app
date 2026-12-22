@@ -1,10 +1,8 @@
 export const dynamic = "force-dynamic";
 
-import { Suspense } from "react";
 import { Post } from "@/types";
 import PostsList from "@/components/PostsList";
 import { createClient } from "@/utils/supabase/server";
-import { PostsListSkeleton } from "@/components/PostsListSkeleton";
 import { BreadcrumbComponent } from "@/components/Breadcrumb";
 
 export default async function PostsPage() {
@@ -44,9 +42,7 @@ export default async function PostsPage() {
           <p className="text-lg font-medium text-slate-400">No posts found</p>
         </div>
       ) : (
-        <Suspense fallback={<PostsListSkeleton />}>
-          <PostsList posts={posts} />
-        </Suspense>
+        <PostsList posts={posts} />
       )}
     </section>
   );

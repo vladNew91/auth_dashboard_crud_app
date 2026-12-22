@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PopoverGroup } from "@headlessui/react";
 import { HiOutlineHome } from "react-icons/hi2";
-import { createClient } from "@/utils/supabase/server";
+import { getCurrentUser } from "@/utils/supabase/server";
 import { MobileMenu } from "@/components/MobileMenu";
 import { DropdownMenuAvatar } from "./DropdownMenuAvatar";
 
@@ -11,10 +11,7 @@ interface HeaderProps {
 }
 
 export const Header = async ({ appName }: HeaderProps) => {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return (
     <header className="border-b border-gray-800 bg-gray-900 px-5 py-4">
@@ -70,7 +67,7 @@ export const Header = async ({ appName }: HeaderProps) => {
               Sign in
             </Link>
           ) : (
-            <DropdownMenuAvatar avatarURL={user.user_metadata.avatar_url} />
+            <DropdownMenuAvatar avatarURL={user.user_metadata?.avatar_url} />
           )}
         </div>
       </nav>

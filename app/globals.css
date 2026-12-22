@@ -42,9 +42,6 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #17171700;
-
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

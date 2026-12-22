@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { supabase } from "@/utils/supabase/client";
 import { createClient } from "@/utils/supabase/server";
 
 // CRUD
@@ -29,6 +28,7 @@ export async function createPost(formData: FormData) {
 }
 
 export async function updatePost(formData: FormData) {
+  const supabase = await createClient();
   const id = formData.get("id") as string;
   const title = formData.get("title") as string;
   const body = formData.get("body") as string;
@@ -46,6 +46,7 @@ export async function updatePost(formData: FormData) {
 }
 
 export async function deletePost(id: number) {
+  const supabase = await createClient();
   const { error } = await supabase.from("posts").delete().eq("id", id);
 
   if (error) {

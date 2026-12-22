@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,9 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Spinner } from "./ui/spinner";
 import { showToast } from "./showToast";
-import { useFormStatus } from "react-dom";
 import { Trash2Icon } from "lucide-react";
-import { redirect } from "next/navigation";
 import { deletePost } from "@/app/(main)/posts/actions";
 import { cn } from "@/utils/utils";
 
@@ -24,32 +24,47 @@ type DeleteButtonProps = {
 };
 
 export const DeletePostButton = ({ id }: DeleteButtonProps) => {
-  const { pending } = useFormStatus();
+  const [open, setOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
   const handleDelete = async () => {
-    const result = await deletePost(id);
+    setIsDeleting(true);
 
-    if (result.success) {
+    try {
+      const result = await deletePost(id);
+
+      if (!result.success) {
+        showToast({
+          type: "error",
+          title: "Error",
+          description: result.message,
+        });
+        return;
+      }
+
       showToast({ type: "success", description: result.message });
-    } else {
-      showToast({ type: "error", title: "Error", description: result.message });
+      setOpen(false);
+      router.push("/posts");
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
     }
-
-    redirect("/posts");
   };
 
-  const dleteBtn = (
+  const deleteBtn = (
     <button
-      disabled={pending}
+      type="button"
+      disabled={isDeleting}
       className="mt-2 w-full rounded-lg bg-red-600 p-2 text-white hover:bg-red-700"
     >
-      {!pending ? "Delete" : <Spinner />}
+      {!isDeleting ? "Delete" : <Spinner />}
     </button>
   );
 
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={dleteBtn} />
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger render={deleteBtn} />
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia
@@ -68,10 +83,10 @@ export const DeletePostButton = ({ id }: DeleteButtonProps) => {
 
           <AlertDialogAction
             variant="destructive"
-            disabled={pending}
+            disabled={isDeleting}
             onClick={handleDelete}
           >
-            Delete
+            {!isDeleting ? "Delete" : <Spinner />}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

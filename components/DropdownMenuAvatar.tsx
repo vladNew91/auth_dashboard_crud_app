@@ -1,5 +1,6 @@
 "use client";
 
+import { useTransition } from "react";
 import { BadgeCheckIcon, LogOutIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SignOutBtn } from "./SignOutBtn";
+import { signout } from "@/app/(auth)/actions";
 import { cn } from "@/utils/utils";
 import Link from "next/link";
 
@@ -20,6 +21,14 @@ type DropdownMenuAvatarProps = {
 };
 
 export function DropdownMenuAvatar({ avatarURL }: DropdownMenuAvatarProps) {
+  const [isPending, startTransition] = useTransition();
+
+  const handleSignOut = () => {
+    startTransition(async () => {
+      await signout();
+    });
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -40,23 +49,23 @@ export function DropdownMenuAvatar({ avatarURL }: DropdownMenuAvatarProps) {
         }
       />
       <DropdownMenuContent align="end">
-        <Link href="/profile">
-          <DropdownMenuGroup>
-            <DropdownMenuItem>
-              <BadgeCheckIcon />
-              Profile
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-        </Link>
+        <DropdownMenuGroup>
+          <DropdownMenuItem render={<Link href="/profile" />}>
+            <BadgeCheckIcon />
+            Profile
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
 
-        <SignOutBtn>
-          <DropdownMenuItem variant="destructive">
-            <LogOutIcon />
-            Sign Out
-          </DropdownMenuItem>
-        </SignOutBtn>
+        <DropdownMenuItem
+          variant="destructive"
+          disabled={isPending}
+          onClick={handleSignOut}
+        >
+          <LogOutIcon />
+          Sign Out
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

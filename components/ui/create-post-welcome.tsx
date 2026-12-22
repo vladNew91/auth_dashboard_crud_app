@@ -1,10 +1,7 @@
-import { createClient } from "@/utils/supabase/server";
+import { getCurrentUser } from "@/utils/supabase/server";
 
 export const CreatePostWelcome = async () => {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   const userName =
     user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email;

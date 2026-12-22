@@ -11,12 +11,12 @@ export default async function Products({
 }) {
   const params = await searchParams;
   const firstPage = 1;
-  const currentPage: number = (params.page && +params.page) || firstPage;
-  const { total, products } = await getProducts({
-    page: currentPage,
-    query: params.q,
-    sortBy: params.sortBy,
-  });
+  const parsedPage = Number(params.page);
+  const currentPage =
+    Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : firstPage;
+
+  const result = await getProducts(currentPage, params.q, params.sortBy);
+  const { total, products } = result ?? { total: 0, products: [] };
 
   return (
     <div className="w-full">

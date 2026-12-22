@@ -44,7 +44,7 @@ export const MobileMenu = ({ appName, user }: MobileMenuProps) => {
       {/* Slide-out Panel with functional layout styles */}
       <Dialog
         open={mobileMenuOpen}
-        onClose={toggleMobileMenu}
+        onClose={() => setMobileMenuOpen(false)}
         className="relative z-50 lg:hidden"
       >
         {/* Backdrop overlay */}

@@ -54,7 +54,7 @@ export function PagePagination({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const totalPages = Math.floor(totalElements / elementsPerPage);
+  const totalPages = Math.ceil(totalElements / elementsPerPage);
 
   if (totalPages <= 1) return null;
 

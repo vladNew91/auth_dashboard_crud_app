@@ -5,6 +5,8 @@ import { Provider } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 // AUTH
 export async function login(formData: FormData) {
   const supabase = await createClient();
@@ -35,7 +37,7 @@ export async function signup(formData: FormData) {
     email,
     password,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback`,
+      emailRedirectTo: `${siteUrl}/auth/callback`,
     },
   });
 
@@ -75,7 +77,7 @@ export async function signInWithOAuth(provider: Provider) {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: provider,
     options: {
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/dashboard`,
+      redirectTo: `${siteUrl}/auth/callback?next=/dashboard`,
       // Optional: inclusion of queryParams for Google's account selection screen
       queryParams:
         provider === "google"
@@ -87,13 +89,16 @@ export async function signInWithOAuth(provider: Provider) {
     },
   });
 
+  const formattedProvider =
+    provider.charAt(0).toUpperCase() + provider.slice(1);
+
   if (error) {
-    const formattedProvider =
-      provider.charAt(0).toUpperCase() + provider.slice(1);
     return redirect(`/signin?error=${formattedProvider} authentication failed`);
   }
 
   if (data.url) {
     return redirect(data.url);
   }
+
+  return redirect(`/signin?error=${formattedProvider} authentication failed`);
 }

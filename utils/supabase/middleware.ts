@@ -37,20 +37,16 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/signin") ||
     request.nextUrl.pathname.startsWith("/signup");
 
-  const isCallbackRoute = request.nextUrl.pathname.startsWith("/auth");
-
-  // 1. If not logged in and trying to access private dashboard, force to signin
-  if (!user && !isAuthPage && !isCallbackRoute) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/signin";
-    return NextResponse.redirect(url);
-  }
-
-  // 2. If logged in, don't let them go back to login/signup forms
+  // Anonymous visitors are allowed (public CRUD), but keep refreshing their session cookies.
+  // If logged in, don't let them go back to the login/signup forms.
   if (user && isAuthPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
+    const redirectResponse = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach((cookie) =>
+      redirectResponse.cookies.set(cookie),
+    );
+    return redirectResponse;
   }
 
   return supabaseResponse;

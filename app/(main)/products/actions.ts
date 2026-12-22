@@ -1,43 +1,38 @@
 import { cache } from "react";
-import { Product } from "@/types";
+import { Product, ProductsData } from "@/types";
 
 const URL = "https://dummyjson.com/products";
 
-const zero = 0;
 const firstPage = 1;
 const productsPerPage = 12;
 
 export const getProduct = async (id: string): Promise<Product | null> => {
-  const res = await fetch(`https://dummyjson.com/products/${id}`, {
-    next: { revalidate: 60 },
-  });
+  const res = await fetch(
+    `https://dummyjson.com/products/${encodeURIComponent(id)}`,
+    {
+      next: { revalidate: 60 },
+    },
+  );
 
   if (!res.ok) return null;
   return res.json();
 };
 
+// Primitive arguments let React's cache() actually dedupe repeated calls.
 export const getProducts = cache(
-  async ({
-    page = 1,
-    query = "",
-    sortBy = "",
-  }: {
-    page?: number;
-    query?: string;
-    sortBy?: string;
-  }) => {
-    // if first page, skip 0 products, else skip products productsPerPage
-    const skipNumber = page === firstPage ? zero : productsPerPage * page;
+  async (page: number = firstPage, query: string = "", sortBy: string = "") => {
+    // Convert 1-based page into a 0-based offset
+    const skipNumber = (page - firstPage) * productsPerPage;
 
     const res = await fetch(
-      `${URL}/search?q=${query}&skip=${skipNumber}` +
-        `&limit=${productsPerPage}&sortBy=${sortBy}&order=asc`,
+      `${URL}/search?q=${encodeURIComponent(query)}&skip=${skipNumber}` +
+        `&limit=${productsPerPage}&sortBy=${encodeURIComponent(sortBy)}&order=asc`,
       {
         next: { revalidate: 120 },
       },
     );
 
     if (!res.ok) return null;
-    return res.json();
+    return res.json() as Promise<ProductsData>;
   },
 );

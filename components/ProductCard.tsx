@@ -60,7 +60,7 @@ export function ProductCard({ product }: ProductCardProps) {
             src={product.images[0]}
             alt={product.title}
             fill
-            sizes="(max-w-768px) 50vw, 20vw"
+            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
             className={cn(
               "object-contain p-6 transition-transform",
               "duration-300 group-hover:scale-105",

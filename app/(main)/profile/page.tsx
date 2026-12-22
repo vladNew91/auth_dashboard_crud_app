@@ -1,15 +1,11 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
+import { getCurrentUser } from "@/utils/supabase/server";
 import { cn, getHighResGoogleAvatar } from "@/utils/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { updateUsername } from "./actions";
 
 export default async function Profile() {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   if (!user) redirect("/signin");
 
@@ -45,11 +41,11 @@ export default async function Profile() {
         <input
           required
           name="name"
-          type="name"
+          type="text"
           maxLength={40}
           defaultValue={userName}
           className={cn(
-            "text-m w-full rounded-lg p-3 text-zinc-900",
+            "text-base w-full rounded-lg p-3 text-zinc-900",
             "dark:bg-zinc-900 dark:text-zinc-100",
           )}
         />
@@ -57,7 +53,7 @@ export default async function Profile() {
         <button
           type="submit"
           className={cn(
-            "text-m w-full cursor-pointer rounded-lg bg-zinc-900 py-2",
+            "text-base w-full cursor-pointer rounded-lg bg-zinc-900 py-2",
             "font-medium text-white transition-colors hover:bg-zinc-800",
             "focus:bg-blue-400 focus:outline-none dark:bg-zinc-50",
             "dark:text-zinc-900 dark:hover:bg-zinc-200",

@@ -65,20 +65,34 @@ function formatTime(ms: number, range: Range) {
 
 export function BtcChart() {
   const [range, setRange] = useState<Range>("1M");
-  const { data, error, isLoading } = useSWR(
+  const { data, error } = useSWR(
     `/api/btc-history?range=${range}`,
     fetcher,
     { refreshInterval: 60_000, keepPreviousData: true },
   );
 
-  if (!data) return <BTCChartSkeleton />;
-
-  const points = data.data ?? [];
-  const first = points[0].price;
-  const last = points[points.length - 1].price;
+  const points = data?.data ?? [];
+  // With keepPreviousData, `data` may still belong to the previously selected range.
+  const activeRange = RANGES.includes(data?.range as Range)
+    ? (data!.range as Range)
+    : range;
+  const first = points[0]?.price ?? 0;
+  const last = points[points.length - 1]?.price ?? 0;
   const change = first && last ? last - first : 0;
   const changePct = first ? (change / first) * 100 : 0;
   const isUp = change >= 0;
+
+  if (error) {
+    return (
+      <Card className="w-full">
+        <CardContent className="flex h-[400px] items-center justify-center text-sm text-muted-foreground">
+          Failed to load price data. Please try again.
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!data || points.length === 0) return <BTCChartSkeleton />;
 
   return (
     <Card className="w-full">
@@ -88,7 +102,7 @@ export function BtcChart() {
           <CardTitle className="text-3xl font-semibold tabular-nums">
             {last ? usdPrecise.format(last) : "—"}
           </CardTitle>
-          {!isLoading && !error && first ? (
+          {first ? (
             <div
               className={`flex items-center gap-1 text-sm font-medium ${
                 isUp ? "text-chart-1" : "text-destructive"
@@ -99,7 +113,7 @@ export function BtcChart() {
                 {usdPrecise.format(change)} ({isUp ? "+" : ""}
                 {changePct.toFixed(2)}%)
               </span>
-              <span className="text-muted-foreground">· {range}</span>
+              <span className="text-muted-foreground">· {activeRange}</span>
             </div>
           ) : (
             <div className="h-[20px]"></div>
@@ -130,16 +144,7 @@ export function BtcChart() {
       </CardHeader>
 
       <CardContent className="pt-6">
-        {error ? (
-          <div className="text-muted-foreground flex h-[400px] items-center justify-center text-sm">
-            Failed to load price data. Please try again.
-          </div>
-        ) : isLoading && points.length === 0 ? (
-          <div className="text-muted-foreground flex h-[400px] items-center justify-center text-sm">
-            Loading price history…
-          </div>
-        ) : (
-          <ChartContainer config={chartConfig} className="h-[400px] w-full">
+        <ChartContainer config={chartConfig} className="h-[400px] w-full">
             <AreaChart data={points} margin={{ left: 12, right: 12, top: 8 }}>
               <defs>
                 <linearGradient id="fillPrice" x1="0" y1="0" x2="0" y2="1">
@@ -162,7 +167,7 @@ export function BtcChart() {
                 axisLine={false}
                 tickMargin={8}
                 minTickGap={32}
-                tickFormatter={(v) => formatTime(v, range)}
+                tickFormatter={(v) => formatTime(v, activeRange)}
               />
               <YAxis
                 domain={["auto", "auto"]}
@@ -205,8 +210,7 @@ export function BtcChart() {
                 dot={false}
               />
             </AreaChart>
-          </ChartContainer>
-        )}
+        </ChartContainer>
       </CardContent>
     </Card>
   );
