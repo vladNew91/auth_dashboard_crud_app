@@ -173,7 +173,11 @@ export function addToCart(
   return "added";
 }
 
-export function setCartQuantity(productId: number, quantity: number, stock: number) {
+export function setCartQuantity(
+  productId: number,
+  quantity: number,
+  stock: number,
+) {
   const { cart, wishlist } = currentState();
 
   const clamped = Math.max(0, Math.min(quantity, Math.max(stock, 0)));

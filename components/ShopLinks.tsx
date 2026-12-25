@@ -7,9 +7,14 @@ import { useShop } from "@/utils/shop-store";
 type ShopLinksProps = {
   className?: string;
   linkClassName?: string;
+  onClick?: () => void;
 };
 
-export function ShopLinks({ className, linkClassName }: ShopLinksProps) {
+export function ShopLinks({
+  className,
+  linkClassName,
+  onClick,
+}: ShopLinksProps) {
   const { cart, wishlist, hydrated } = useShop();
 
   const cartCount = hydrated
@@ -19,7 +24,11 @@ export function ShopLinks({ className, linkClassName }: ShopLinksProps) {
 
   return (
     <div className={cn("flex items-center gap-6", className)}>
-      <Link href="/cart" className={linkClassName ?? "font-semibold text-white"}>
+      <Link
+        href="/cart"
+        className={linkClassName ?? "font-semibold text-white"}
+        onClick={onClick}
+      >
         Cart
         {cartCount > 0 && (
           <span className="ml-1.5 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold text-white">
@@ -30,6 +39,7 @@ export function ShopLinks({ className, linkClassName }: ShopLinksProps) {
 
       <Link
         href="/wishlist"
+        onClick={onClick}
         className={linkClassName ?? "font-semibold text-white"}
       >
         Wishlist

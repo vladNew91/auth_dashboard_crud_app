@@ -7,6 +7,7 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
 ## Key Features
 
 ### Authentication & Profile (Supabase Auth)
+
 - Email/password **signup** and **login** with email confirmation support.
 - One-click **OAuth** login with **Google** and **GitHub** via `/auth/callback`.
 - Automatic session refresh on every request through `proxy.ts` (Next.js 16 Proxy) and `@supabase/ssr`.
@@ -14,12 +15,14 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
 - **Profile page** (`/profile`): displays the user's avatar (upgraded to high resolution for Google accounts) and full name, with an editable full name saved via a Server Action.
 
 ### Posts CRUD (Supabase PostgreSQL)
+
 - **Create** posts from the home page (`/`) with toast feedback and a pending-state submit button.
 - **Read** all posts on `/posts`, sorted by last update, showing author email (joined with `profiles`) plus formatted creation/update dates and total count.
 - **Update** and **Delete** posts on `/posts/[id]`, with a confirmation dialog before deletion and path revalidation afterward.
 - Intentionally open to anonymous users for this pet project (no ownership restrictions).
 
 ### Products Catalog (DummyJSON)
+
 - **Paginated product grid** (`/products`, 12 per page) with **search** (`?q=`) and **sorting** by title, price, or rating (`?sortBy=`).
 - **Product detail page** (`/products/[slug]`) with an image gallery, discounted pricing, rating, stock status, technical metadata, and customer reviews.
 - **Add to Cart** and **Save to Wishlist** buttons with stock limits and toast notifications.
@@ -28,11 +31,13 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
 - Cart and wishlist store only **product IDs (and quantities) in localStorage**, with SSR-safe hydration and cross-tab synchronization; `/api/products?ids=...` resolves saved IDs back to product data.
 
 ### Crypto Dashboard (`/dashboard`)
+
 - **Bitcoin price history chart** (Recharts) with selectable ranges: `1D`, `1W`, `1M`, `3M`, `1Y`, live price, and percentage change.
 - **ETH/USDT 24h ticker** widget with price, 24h change, low/high, and 60-second polling via SWR.
 - `/api/btc-history` and `/api/ticker` route handlers proxy Binance's public market-data mirror with 60-second server-side caching.
 
 ### UI / UX
+
 - Responsive layout with a desktop navigation bar, slide-out mobile menu, avatar dropdown menu, and breadcrumbs.
 - Dark/light theme tokens, skeleton loading states, toast notifications, confirmation dialogs, and custom `error.tsx` / `not-found.tsx` pages.
 
@@ -76,10 +81,10 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
 
 ## Available Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run ESLint |
-| `npm run prettier` | Format files with Prettier |
+| Script             | Description                  |
+| ------------------ | ---------------------------- |
+| `npm run dev`      | Start the development server |
+| `npm run build`    | Create a production build    |
+| `npm run start`    | Start the production server  |
+| `npm run lint`     | Run ESLint                   |
+| `npm run prettier` | Format files with Prettier   |

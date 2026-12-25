@@ -64,12 +64,13 @@ export function CartView() {
   );
   const rows = cart
     .map((item) => ({ item, product: productsById.get(item.productId) }))
-    .filter((row): row is { item: typeof cart[number]; product: Product } =>
+    .filter((row): row is { item: (typeof cart)[number]; product: Product } =>
       Boolean(row.product),
     );
 
   const total = rows.reduce((sum, { item, product }) => {
-    const price = product.price - (product.price * product.discountPercentage) / 100;
+    const price =
+      product.price - (product.price * product.discountPercentage) / 100;
     return sum + price * item.quantity;
   }, 0);
 
@@ -97,7 +98,7 @@ export function CartView() {
           return (
             <li
               key={product.id}
-              className="flex flex-wrap items-center gap-4 rounded-xl bg-gray-800 p-4"
+              className="flex flex-wrap items-center gap-3 rounded-xl bg-gray-800 p-2 sm:p-4"
             >
               <Image
                 src={thumbnail}
@@ -107,7 +108,7 @@ export function CartView() {
                 className="object-contain"
               />
 
-              <div className="min-w-0 flex-1">
+              <div className="min-w-20 flex-1">
                 <Link
                   href={`/products/${encodeURIComponent(product.title)}-${product.id}`}
                   className="block truncate font-semibold text-white hover:text-blue-400"
@@ -125,7 +126,11 @@ export function CartView() {
                   aria-label={`Decrease quantity of ${product.title}`}
                   disabled={item.quantity <= 1}
                   onClick={() =>
-                    setCartQuantity(product.id, item.quantity - 1, product.stock)
+                    setCartQuantity(
+                      product.id,
+                      item.quantity - 1,
+                      product.stock,
+                    )
                   }
                   className="size-8 rounded-lg bg-gray-700 text-white hover:bg-gray-600 disabled:opacity-40"
                 >
@@ -139,7 +144,11 @@ export function CartView() {
                   aria-label={`Increase quantity of ${product.title}`}
                   disabled={item.quantity >= product.stock}
                   onClick={() =>
-                    setCartQuantity(product.id, item.quantity + 1, product.stock)
+                    setCartQuantity(
+                      product.id,
+                      item.quantity + 1,
+                      product.stock,
+                    )
                   }
                   className="size-8 rounded-lg bg-gray-700 text-white hover:bg-gray-600 disabled:opacity-40"
                 >
@@ -147,7 +156,7 @@ export function CartView() {
                 </button>
               </div>
 
-              <p className="w-24 text-right font-bold text-white">
+              <p className="font-bold text-white">
                 ${(price * item.quantity).toFixed(2)}
               </p>
 

@@ -31,7 +31,10 @@ export function ProductActions({ productId, stock }: ProductActionsProps) {
         description: `Only ${stock} available in stock.`,
       });
     } else {
-      showToast({ type: "error", description: "This product is out of stock." });
+      showToast({
+        type: "error",
+        description: "This product is out of stock.",
+      });
     }
   };
 

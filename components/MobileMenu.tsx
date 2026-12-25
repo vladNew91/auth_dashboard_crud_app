@@ -109,6 +109,7 @@ export const MobileMenu = ({ appName, user }: MobileMenuProps) => {
                   <ShopLinks
                     className="flex flex-col items-stretch gap-2"
                     linkClassName="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
+                    onClick={toggleMobileMenu}
                   />
 
                   {/* FOR AUTH USERS */}

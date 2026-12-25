@@ -65,11 +65,10 @@ function formatTime(ms: number, range: Range) {
 
 export function BtcChart() {
   const [range, setRange] = useState<Range>("1M");
-  const { data, error } = useSWR(
-    `/api/btc-history?range=${range}`,
-    fetcher,
-    { refreshInterval: 60_000, keepPreviousData: true },
-  );
+  const { data, error } = useSWR(`/api/btc-history?range=${range}`, fetcher, {
+    refreshInterval: 60_000,
+    keepPreviousData: true,
+  });
 
   const points = data?.data ?? [];
   // With keepPreviousData, `data` may still belong to the previously selected range.
@@ -85,7 +84,7 @@ export function BtcChart() {
   if (error) {
     return (
       <Card className="w-full">
-        <CardContent className="flex h-[400px] items-center justify-center text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground flex h-[400px] items-center justify-center text-sm">
           Failed to load price data. Please try again.
         </CardContent>
       </Card>
@@ -145,71 +144,71 @@ export function BtcChart() {
 
       <CardContent className="pt-6">
         <ChartContainer config={chartConfig} className="h-[400px] w-full">
-            <AreaChart data={points} margin={{ left: 12, right: 12, top: 8 }}>
-              <defs>
-                <linearGradient id="fillPrice" x1="0" y1="0" x2="0" y2="1">
-                  <stop
-                    offset="5%"
-                    stopColor="var(--color-price)"
-                    stopOpacity={0.3}
-                  />
-                  <stop
-                    offset="95%"
-                    stopColor="var(--color-price)"
-                    stopOpacity={0}
-                  />
-                </linearGradient>
-              </defs>
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="time"
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                minTickGap={32}
-                tickFormatter={(v) => formatTime(v, activeRange)}
-              />
-              <YAxis
-                domain={["auto", "auto"]}
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                width={64}
-                tickFormatter={(v) => usd.format(v)}
-              />
-              <ChartTooltip
-                content={
-                  <ChartTooltipContent
-                    labelFormatter={(_, payload) =>
-                      payload?.[0]
-                        ? new Date(payload[0].payload.time).toLocaleString(
-                            "en-US",
-                            {
-                              month: "short",
-                              day: "numeric",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            },
-                          )
-                        : ""
-                    }
-                    formatter={(value) => (
-                      <span className="tabular-nums">
-                        {usdPrecise.format(Number(value))}
-                      </span>
-                    )}
-                  />
-                }
-              />
-              <Area
-                dataKey="price"
-                type="monotone"
-                stroke="var(--color-price)"
-                strokeWidth={2}
-                fill="url(#fillPrice)"
-                dot={false}
-              />
-            </AreaChart>
+          <AreaChart data={points} margin={{ left: 12, right: 12, top: 8 }}>
+            <defs>
+              <linearGradient id="fillPrice" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-price)"
+                  stopOpacity={0.3}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-price)"
+                  stopOpacity={0}
+                />
+              </linearGradient>
+            </defs>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="time"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              minTickGap={32}
+              tickFormatter={(v) => formatTime(v, activeRange)}
+            />
+            <YAxis
+              domain={["auto", "auto"]}
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              width={64}
+              tickFormatter={(v) => usd.format(v)}
+            />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(_, payload) =>
+                    payload?.[0]
+                      ? new Date(payload[0].payload.time).toLocaleString(
+                          "en-US",
+                          {
+                            month: "short",
+                            day: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          },
+                        )
+                      : ""
+                  }
+                  formatter={(value) => (
+                    <span className="tabular-nums">
+                      {usdPrecise.format(Number(value))}
+                    </span>
+                  )}
+                />
+              }
+            />
+            <Area
+              dataKey="price"
+              type="monotone"
+              stroke="var(--color-price)"
+              strokeWidth={2}
+              fill="url(#fillPrice)"
+              dot={false}
+            />
+          </AreaChart>
         </ChartContainer>
       </CardContent>
     </Card>

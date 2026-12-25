@@ -45,7 +45,7 @@ export default async function Profile() {
           maxLength={40}
           defaultValue={userName}
           className={cn(
-            "text-base w-full rounded-lg p-3 text-zinc-900",
+            "w-full rounded-lg p-3 text-base text-zinc-900",
             "dark:bg-zinc-900 dark:text-zinc-100",
           )}
         />
@@ -53,7 +53,7 @@ export default async function Profile() {
         <button
           type="submit"
           className={cn(
-            "text-base w-full cursor-pointer rounded-lg bg-zinc-900 py-2",
+            "w-full cursor-pointer rounded-lg bg-zinc-900 py-2 text-base",
             "font-medium text-white transition-colors hover:bg-zinc-800",
             "focus:bg-blue-400 focus:outline-none dark:bg-zinc-50",
             "dark:text-zinc-900 dark:hover:bg-zinc-200",

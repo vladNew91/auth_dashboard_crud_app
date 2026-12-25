@@ -7,6 +7,7 @@ import { ShoppingCartIcon, Trash2Icon } from "lucide-react";
 import { Product } from "@/types";
 import { addToCart, toggleWishlist, useShop } from "@/utils/shop-store";
 import { showToast } from "./showToast";
+import { cn } from "@/utils/utils";
 
 const fetcher = (url: string): Promise<{ products: Product[] }> =>
   fetch(url).then((response) => {
@@ -36,7 +37,10 @@ export function WishlistView() {
         </p>
         <Link
           href="/products?page=1"
-          className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+          className={cn(
+            "mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 font-medium",
+            "text-white hover:bg-blue-700",
+          )}
         >
           Browse products
         </Link>
@@ -68,7 +72,10 @@ export function WishlistView() {
         description: `Only ${product.stock} available in stock.`,
       });
     } else {
-      showToast({ type: "error", description: "This product is out of stock." });
+      showToast({
+        type: "error",
+        description: "This product is out of stock.",
+      });
     }
   };
 
@@ -90,7 +97,7 @@ export function WishlistView() {
         return (
           <li
             key={product.id}
-            className="flex flex-wrap items-center gap-4 rounded-xl bg-gray-800 p-4"
+            className="flex flex-wrap items-center gap-3 rounded-xl bg-gray-800 p-1 sm:p-4"
           >
             <Image
               src={thumbnail}
@@ -114,10 +121,12 @@ export function WishlistView() {
               type="button"
               disabled={product.stock === 0}
               onClick={() => handleAddToCart(product)}
-              className="flex items-center gap-2 rounded-lg bg-blue-800 px-4 py-2 font-medium text-white hover:bg-blue-900 disabled:opacity-50"
+              className={cn(
+                "flex items-center rounded-lg p-2 font-medium text-white",
+                "hover:bg-blue-900 disabled:opacity-50",
+              )}
             >
               <ShoppingCartIcon className="size-4" />
-              Add to Cart
             </button>
 
             <button
