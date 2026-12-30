@@ -12,6 +12,7 @@ import {
   useShop,
 } from "@/utils/shop-store";
 import { showToast } from "./showToast";
+import { cn } from "@/utils/utils";
 
 const fetcher = (url: string): Promise<{ products: Product[] }> =>
   fetch(url).then((response) => {
@@ -39,7 +40,10 @@ export function CartView() {
         <p className="text-lg font-medium text-slate-400">Your cart is empty</p>
         <Link
           href="/products?page=1"
-          className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+          className={cn(
+            "mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 font-medium",
+            "text-white hover:bg-blue-700",
+          )}
         >
           Browse products
         </Link>
@@ -98,7 +102,10 @@ export function CartView() {
           return (
             <li
               key={product.id}
-              className="flex flex-wrap items-center gap-3 rounded-xl bg-gray-800 p-2 sm:p-4"
+              className={cn(
+                "flex flex-wrap items-center justify-end gap-3 rounded-xl bg-gray-800",
+                "p-2 pr-4 sm:p-4",
+              )}
             >
               <Image
                 src={thumbnail}
@@ -132,13 +139,18 @@ export function CartView() {
                       product.stock,
                     )
                   }
-                  className="size-8 rounded-lg bg-gray-700 text-white hover:bg-gray-600 disabled:opacity-40"
+                  className={cn(
+                    "size-8 rounded-lg bg-gray-700 text-white hover:bg-gray-600",
+                    "disabled:opacity-40",
+                  )}
                 >
                   −
                 </button>
+
                 <span className="min-w-6 text-center text-white">
                   {item.quantity}
                 </span>
+
                 <button
                   type="button"
                   aria-label={`Increase quantity of ${product.title}`}
@@ -150,7 +162,10 @@ export function CartView() {
                       product.stock,
                     )
                   }
-                  className="size-8 rounded-lg bg-gray-700 text-white hover:bg-gray-600 disabled:opacity-40"
+                  className={cn(
+                    "size-8 rounded-lg bg-gray-700 text-white hover:bg-gray-600",
+                    "disabled:opacity-40",
+                  )}
                 >
                   +
                 </button>
@@ -173,7 +188,11 @@ export function CartView() {
         })}
       </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-800 p-4">
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-800 p-4",
+        )}
+      >
         <p className="text-xl font-bold text-white">
           Total: <span className="text-blue-400">${total.toFixed(2)}</span>
         </p>
