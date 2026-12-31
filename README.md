@@ -1,57 +1,28 @@
 # Auth Dashboard CRUD App
 
-A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.js App Router** and **Supabase**. It demonstrates Server Components for data fetching, Server Actions for database mutations, Next.js Proxy for session refresh, a products catalog with a localStorage cart/wishlist, and a crypto dashboard powered by public market APIs.
+A web app for browsing products, managing posts, and tracking crypto prices.
 
 [**Demo**](https://crud-next-app-vladnew91.vercel.app/)
 
-## Key Features
+## What you can do
 
-### Authentication & Profile (Supabase Auth)
+- **Sign up and sign in** with email/password, or with Google/GitHub.
+- **Create, view, edit, and delete posts** (available without registration in this demo).
+- **Browse products** with search, sorting (title/price/rating), and pagination.
+- **Open product details** to see images, price, discount, rating, stock, and reviews.
+- **Add products to cart** and manage quantities, or **save products to a wishlist**.
+- **For signed-in users:** open a dashboard with a Bitcoin price chart (1D, 1W, 1M, 3M, 1Y) and a live ETH/USDT ticker;\
+view your profile and update your display name.
 
-- Email/password **signup** and **login** with email confirmation support.
-- One-click **OAuth** login with **Google** and **GitHub** via `/auth/callback`.
-- Automatic session refresh on every request through `proxy.ts` (Next.js 16 Proxy) and `@supabase/ssr`.
-- Anonymous visitors are allowed — registration is not required to browse or try the CRUD demo.
-- **Profile page** (`/profile`): displays the user's avatar (upgraded to high resolution for Google accounts) and full name, with an editable full name saved via a Server Action.
+## List of technologies
 
-### Posts CRUD (Supabase PostgreSQL)
+- Next.js, React, TypeScript
+- Supabase (Auth, PostgreSQL)
+- Tailwind CSS, shadcn/ui
+- SWR, Recharts
+- DummyJSON (products), Binance market data (crypto)
 
-- **Create** posts from the home page (`/`) with toast feedback and a pending-state submit button.
-- **Read** all posts on `/posts`, sorted by last update, showing author email (joined with `profiles`) plus formatted creation/update dates and total count.
-- **Update** and **Delete** posts on `/posts/[id]`, with a confirmation dialog before deletion and path revalidation afterward.
-- Intentionally open to anonymous users for this pet project (no ownership restrictions).
-
-### Products Catalog (DummyJSON)
-
-- **Paginated product grid** (`/products`, 12 per page) with **search** (`?q=`) and **sorting** by title, price, or rating (`?sortBy=`).
-- **Product detail page** (`/products/[slug]`) with an image gallery, discounted pricing, rating, stock status, technical metadata, and customer reviews.
-- **Add to Cart** and **Save to Wishlist** buttons with stock limits and toast notifications.
-- **Cart** (`/cart`): quantity controls capped by available stock, per-item and total prices, remove item, and clear cart.
-- **Wishlist** (`/wishlist`): saved products with quick "Add to Cart" and remove actions.
-- Cart and wishlist store only **product IDs (and quantities) in localStorage**, with SSR-safe hydration and cross-tab synchronization; `/api/products?ids=...` resolves saved IDs back to product data.
-
-### Crypto Dashboard (`/dashboard`)
-
-- **Bitcoin price history chart** (Recharts) with selectable ranges: `1D`, `1W`, `1M`, `3M`, `1Y`, live price, and percentage change.
-- **ETH/USDT 24h ticker** widget with price, 24h change, low/high, and 60-second polling via SWR.
-- `/api/btc-history` and `/api/ticker` route handlers proxy Binance's public market-data mirror with 60-second server-side caching.
-
-### UI / UX
-
-- Responsive layout with a desktop navigation bar, slide-out mobile menu, avatar dropdown menu, and breadcrumbs.
-- Dark/light theme tokens, skeleton loading states, toast notifications, confirmation dialogs, and custom `error.tsx` / `not-found.tsx` pages.
-
-## Tech Stack
-
-- **Framework:** [Next.js 16](https://nextjs.org/docs) (App Router, Server Components, Server Actions, Route Handlers, Proxy, Turbopack)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **UI:** [React 19](https://react.dev/), [Tailwind CSS 4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Base UI](https://base-ui.com/), [Headless UI](https://headlessui.com/), [Geist](https://vercel.com/font) fonts, `lucide-react`, `react-icons`, `heroicons`
-- **Backend / Data:** [Supabase](https://supabase.com/docs) (PostgreSQL, Auth, `@supabase/ssr`), [DummyJSON](https://dummyjson.com/docs/products), Binance public market data API
-- **Data fetching & charts:** [SWR](https://swr.vercel.app/), [Recharts](https://recharts.github.io/en-US/guide/)
-- **Tooling:** ESLint, Prettier (with Tailwind CSS plugin)
-- **Deployment:** Vercel
-
-## Getting Started
+## Run locally
 
 1. Install dependencies:
 
@@ -59,7 +30,7 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
    npm install
    ```
 
-2. Create `.env.local` with your Supabase project values:
+2. Create `.env.local`:
 
    ```env
    NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
@@ -67,11 +38,7 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
    NEXT_PUBLIC_SITE_URL=http://localhost:3000
    ```
 
-   Configure Google and/or GitHub OAuth providers in your Supabase dashboard with the callback URL `${NEXT_PUBLIC_SITE_URL}/auth/callback`.
-
-3. Create a `posts` table in Supabase (with `id`, `title`, `body`, `created_at`, `updated_at`, `user_id`) and a `profiles` table related via `user_id`, with policies allowing anonymous read/write for the demo.
-
-4. Run the development server:
+3. Start the app:
 
    ```bash
    npm run dev
@@ -79,7 +46,7 @@ A **CRUD (Create, Read, Update, Delete) web application** built with the **Next.
 
    Open [http://localhost:3000](http://localhost:3000).
 
-## Available Scripts
+## Scripts
 
 | Script             | Description                  |
 | ------------------ | ---------------------------- |
